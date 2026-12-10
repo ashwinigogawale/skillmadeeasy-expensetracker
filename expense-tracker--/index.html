@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Expense-Tracker</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Personal Expense Tracker</h1>
+     <div class="summary">
+      <div>
+        <h3>Balance</h3>
+        <h2 id="balance">rs 0.00</h2>
+      </div>
+      <div >
+        <h3>Income</h3>
+        <h2 id="income-amount">rs 0.00</h2>
+      </div>
+      <div>
+        <h3>Expenses</h3>
+        <h2 id="expenses-amount">rs 0.00</h2>
+      </div>
+     </div>
+     <h2 id="form-title">Add Transaction</h2>
+     <form id="expenseForm">
+      <input id="title" placeholder="title" required />
+<input id="amount" placeholder="amount" type="number" min="0" step="0.01" required />
+      <select id="type" required>
+        <option value="">Select Type</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <select id="category" required>
+        <option value="">Select Category</option>
+        <option value="food">Food</option>
+        <option value="transportation">Transportation</option>
+        <option value="entertainment">Entertainment</option>
+        <option value="utilities">Utilities</option>
+        <option value="healthcare">Healthcare</option>
+        <option value="education">Education</option>
+        <option value="shopping">Shopping</option>
+        <option value="travel">Travel</option>
+        <option value="other">Other</option>
+        </select><br>
+      <button id="submit-transaction" type="submit">Add Transaction</button>
+      <button id="cancel-edit" type="button" hidden>Cancel</button>
+    </form>
+    <h2>Transaction History</h2>
+    <div class="transaction-filters">
+      <input id="search" type="search" placeholder="Search by title or category" aria-label="Search transactions by title or category" />
+      <select id="type-filter" aria-label="Filter by transaction type">
+        <option value="">All types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <select id="category-filter" aria-label="Filter by category">
+        <option value="">All categories</option>
+        <option value="food">Food</option>
+        <option value="transportation">Transportation</option>
+        <option value="entertainment">Entertainment</option>
+        <option value="utilities">Utilities</option>
+        <option value="healthcare">Healthcare</option>
+        <option value="education">Education</option>
+        <option value="shopping">Shopping</option>
+        <option value="travel">Travel</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+    <div id="transaction"></div>
+    <h2>Currency Dashboard</h2>
+    <button id="loadcurrency">Load USA to Indian Rate</button>
+    <p id="currencyResult"></p>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
